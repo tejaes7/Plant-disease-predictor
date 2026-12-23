@@ -15,8 +15,11 @@ app = FastAPI()
 BASE_DIR = Path(__file__).parent
 model_path = BASE_DIR / "model" / "plantmodel.pth"
 
-# Class names (from PlantVillage dataset)
-class_names = [
+# Class names. The ORDER matters: output number 7 of the model means the 7th name here.
+# Training used ImageFolder, which sorts folder names the way Python does (capital letters and
+# "_" before small letters), so sorted() below must stay. Typing them in File Explorer order
+# once made the site call blighted tomatoes healthy.
+class_names = sorted([
     "Pepper__bell___Bacterial_spot",
     "Pepper__bell___healthy",
     "Potato___Early_blight",
@@ -32,7 +35,7 @@ class_names = [
     "Tomato__Target_Spot",
     "Tomato__Tomato_mosaic_virus",
     "Tomato__Tomato_YellowLeaf__Curl_Virus",
-]
+])
 
 # Transform
 mean = [0.485, 0.456, 0.406]
